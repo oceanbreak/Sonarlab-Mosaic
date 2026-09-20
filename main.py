@@ -58,7 +58,11 @@ if __name__ == '__main__':
         track_GK_file = naming.get_track_GK_name()
         georef = naming.get_track_georef_name()
 
-        sonar_data = SonarData(xtf_file)
+        try:
+            sonar_data = SonarData(xtf_file)
+        except RuntimeError:
+            print(f'{xtf_file} can not be read, skipping')
+            continue
         track = sonar_data.extractTrackWGS84()
         with open(track_file, 'w') as wfile:
             for line in track:
