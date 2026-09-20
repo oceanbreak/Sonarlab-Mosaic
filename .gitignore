@@ -6,3 +6,4 @@ test*
 settings.cfg
 build
 dist
+.venv
