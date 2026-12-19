@@ -22,7 +22,8 @@ EXTENSION = '.png'
 if  __name__ == "__main__":
 
     user_dir = askdirectory()
-    process_files = glob.glob(os.path.join(user_dir, '*.xtf'))
+    process_files = glob.glob(os.path.join(user_dir, '*.xtf')) + \
+                    glob.glob(os.path.join(user_dir, '*.XTF'))
     print(f"Found files:\n{process_files}")
 
     ending_suffix = f"_vscale{str(VERTICAL_SCALE)}"
@@ -50,7 +51,7 @@ if  __name__ == "__main__":
         print(type(image), np.max(image), image.shape)
 
         cv2.imwrite(os.path.join(user_dir, file_name + ending_suffix + EXTENSION), image)
-        print(f'File {file_name + ending_suffix + EXTENSION} saved')
+        print(f'File {user_dir + file_name + ending_suffix + EXTENSION} saved')
 
     print('Finished')
 
