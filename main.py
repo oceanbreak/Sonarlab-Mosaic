@@ -2,7 +2,7 @@ from lib.Settings import Settings
 from lib.SonarData import SonarData
 from lib.Georef import Georef
 from lib.io import FileNaming
-from lib.GausKruger import GausKruger
+from lib.WGStoUTM import WGStoUTM
 from tkinter.filedialog import askdirectory
 from lib.MapDrawer import MapDrawer, SonarImageGK
 from lib.PictureViewer import PictureViewer
@@ -72,11 +72,11 @@ if __name__ == '__main__':
         gr.makeSurferGeorefWGS84(georef)
 
         # Gauss Kruger
-        GK = GausKruger()
+        GK = WGStoUTM()
         with open(track_GK_file, 'w') as wfile:
             lon = track[:,0]
             lat = track[:,1]
-            GK_X, GK_Y, GK_zone = GK.transform_to_gauss_kruger(lat, lon)
+            GK_X, GK_Y, GK_zone = GK.transform_to_UTM(lat, lon)
             for x, y in zip(GK_X, GK_Y):
                 wfile.write(f'{x};{y}\n')
         print(f'Writing file {track_file} done')
