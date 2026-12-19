@@ -41,6 +41,13 @@ class TrackProcess:
 
         self.rotations = result_rotations
 
+
+    def smoothTrack(self, window):
+        track = np.array(self.track)
+        track_res = ut.movingAverage2d(track, window)
+        print("Result smoothed track shape: ", track_res.shape)
+        self.track = track_res.tolist()
+
     
     def filterRotations(self, window):
         self.rotations = medfilt(self.rotations, window)

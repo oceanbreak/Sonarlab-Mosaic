@@ -166,7 +166,7 @@ class MosaicWorker(QObject):
 
             # plt.plot(track_proc.getTrackRotations(), label='Raw')
 
-            
+            track_proc.smoothTrack(self.settings.corwindow)
             # Update track rotations
             track_proc.smoothRotations(self.settings.corwindow, 2)
             # plt.plot(track_proc.getTrackRotations(), label='Pre-smoothed')

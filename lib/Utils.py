@@ -41,6 +41,49 @@ def calcDistByRot(pt, rot, dist):
     y = dist * np.cos(np.radians(rot)) + y0
     return (x,y)
 
+    
+def convolve(self, y_data, window_size):
+    if window_size % 2 == 0:
+        raise ValueError
+    half_window = (window_size+1)//2
+    window = np.ones((window_size))
+    window[half_window+1:] = window[half_window+1:] * (-1)
+    window[half_window] = 0
+    output = np.zeros((len(y_data)))
+    output[half_window-1 : -half_window+1] = np.convolve(y_data, window, 'valid')
+    return output
+
+def movingAverage(X_data, window_size):
+    if window_size % 2 == 0:
+        raise ValueError
+    half_window = (window_size-1)//2
+    length = X_data.shape[0]
+    X = np.zeros(length + window_size - 1)
+    X[:half_window] = X_data[0]
+    X[half_window:-half_window]=X_data
+    X[-half_window:]=X_data[-1]
+
+    window = np.ones((window_size))
+    return  np.convolve(X, window, 'valid') / window_size
+
+
+def movingAverage2d(input_array : np.array, window_size):
+
+    if len(input_array.shape) != 2:
+        raise ValueError
+
+    X = input_array[:,0]
+    Y = input_array[:,1]
+
+    Xres = movingAverage(X, window_size)
+    Yres = movingAverage(Y, window_size)
+
+    return np.vstack([Xres, Yres]).transpose()
+
+
+
+
+    
 
 
 def haversine(coord_a, coord_b):
